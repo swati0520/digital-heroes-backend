@@ -26,6 +26,10 @@ const proofSchema = new mongoose.Schema(
       required: true,
     },
 
+    sourceFileId: {
+      type: mongoose.Schema.Types.ObjectId,
+    },
+
     status: {
       type: String,
       enum: ["pending", "approved", "changes-requested", "rejected"],
@@ -53,7 +57,7 @@ const proofSchema = new mongoose.Schema(
       {
         action: {
           type: String,
-          enum: ["approved", "changes-requested", "rejected"],
+          enum: ["created", "pending", "approved", "changes-requested", "rejected"],
           required: true,
         },
         performedBy: {

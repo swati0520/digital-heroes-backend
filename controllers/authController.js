@@ -161,3 +161,43 @@ export const getProfile = async (req, res, next) => {
     next(error);
   }
 };
+
+export const updateProfile = async (req, res, next) => {
+  try {
+    const { name, phone, address } = req.body;
+    const updates = {};
+
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim() || name.trim().length > 100) {
+        return res.status(400).json({ success: false, message: "Name must be a non-empty string of at most 100 characters" });
+      }
+      updates.name = name.trim();
+    }
+    if (phone !== undefined) {
+      if (typeof phone !== "string" || phone.trim().length > 40) {
+        return res.status(400).json({ success: false, message: "Phone must be a string of at most 40 characters" });
+      }
+      updates.phone = phone.trim();
+    }
+    if (address !== undefined) {
+      const addressFields = ["street", "city", "state", "postalCode", "country"];
+      if (!address || typeof address !== "object" || Array.isArray(address) ||
+          Object.keys(address).some((field) => !addressFields.includes(field)) ||
+          Object.values(address).some((value) => typeof value !== "string" || value.length > 200)) {
+        return res.status(400).json({ success: false, message: "Address contains invalid fields or values" });
+      }
+      updates.address = Object.fromEntries(Object.entries(address).map(([key, value]) => [key, value.trim()]));
+    }
+    if (!Object.keys(updates).length) {
+      return res.status(400).json({ success: false, message: "Provide name, phone, or address to update" });
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user || !user.isActive) return res.status(404).json({ success: false, message: "User not found" });
+    if (updates.name !== undefined) user.name = updates.name;
+    if (updates.phone !== undefined) user.phone = updates.phone;
+    if (updates.address !== undefined) user.address = { ...user.address.toObject?.(), ...updates.address };
+    await user.save();
+    res.status(200).json({ success: true, data: user });
+  } catch (error) { next(error); }
+};

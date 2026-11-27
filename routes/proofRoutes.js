@@ -5,6 +5,7 @@ import {
   getProof,
   updateProof,
   deleteProof,
+  downloadProofFile,
 } from "../controllers/proofController.js";
 
 import { authenticate } from "../middleware/authenticate.js";
@@ -17,6 +18,7 @@ router.use(authenticate);
 router.post("/create", authorize("admin"), createProof);
 router.get("/get", getProofs);
 router.get("/getProofById/:id", getProof);
+router.get("/:id/file", downloadProofFile);
 router.put("/updateProof/:id", updateProof);
 router.delete("/deleteProof/:id", authorize("admin"), deleteProof);
 

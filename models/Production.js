@@ -41,14 +41,28 @@ const productionSchema = new mongoose.Schema(
           type: String,
           required: true,
         },
+        storageKey: {
+          type: String,
+        },
         fileType: {
           type: String,
-          enum: ["PDF", "PNG", "CSV"],
+          enum: ["PDF", "PNG", "JPEG", "CSV", "SVG"],
           required: true,
+        },
+        contentType: {
+          type: String,
+        },
+        size: {
+          type: Number,
+          min: 1,
         },
         generatedAt: {
           type: Date,
           default: Date.now,
+        },
+        uploadedBy: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "User",
         },
       },
     ],

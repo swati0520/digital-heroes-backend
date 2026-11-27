@@ -9,6 +9,11 @@ const paymentSchema = new mongoose.Schema(
       index: true,
     },
 
+    activeOrder: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Order",
+    },
+
     customer: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -60,6 +65,11 @@ const paymentSchema = new mongoose.Schema(
       default: null,
     },
 
+    verifiedAt: {
+      type: Date,
+      default: null,
+    },
+
     failureReason: {
       type: String,
       default: null,
@@ -72,6 +82,8 @@ const paymentSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+paymentSchema.index({ activeOrder: 1 }, { unique: true, sparse: true });
 
 const Payment = mongoose.model("Payment", paymentSchema);
 

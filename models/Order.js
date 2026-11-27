@@ -134,6 +134,12 @@ const orderSchema = new mongoose.Schema(
       trim: true,
     },
 
+    adminNotes: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
     completedAt: {
       type: Date,
       default: null,

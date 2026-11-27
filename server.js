@@ -6,7 +6,6 @@ import helmet from "helmet";
 
 import connectDB from "./config/db.js";
 import errorHandler from "./middleware/errorHandler.js";
-
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
@@ -20,6 +19,7 @@ import invoiceRoutes from "./routes/invoiceRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
 import siteContentRoutes from "./routes/siteContentRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
+import designExportRoutes from "./routes/designExportRoutes.js";
 
 dotenv.config();
 
@@ -42,15 +42,15 @@ app.get("/api/health", (req, res) => {
 });
 
 // Routes
-app.use("/api/auth", authRoutes); //done
-app.use("/api/products", productRoutes); //done
-app.use("/api/users", userRoutes); //done
-
-app.use("/api/pricing", pricingRoutes); //done
-app.use("/api/designs", designRoutes); //done
-app.use("/api/orders", orderRoutes); //done
-app.use("/api/payments", paymentRoutes); //done
-app.use("/api/production", productionRoutes);  //done
+app.use("/api/auth", authRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/designs", designExportRoutes);
+app.use("/api/pricing", pricingRoutes);
+app.use("/api/designs", designRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/payments", paymentRoutes);
+app.use("/api/production", productionRoutes);
 app.use("/api/proofs", proofRoutes);
 app.use("/api/invoices", invoiceRoutes);
 app.use("/api/notifications", notificationRoutes);

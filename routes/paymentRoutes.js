@@ -19,10 +19,4 @@ router.get("/get", getPayments);
 router.get("/getPaymentById/:id", getPayment);
 router.post("/mock/:id",simulateMockPayment);
 router.put("/updatePayment/:id", authorize("admin"), updatePayment);
-router.put(
-  "/updatePayment/:id",
-  authorize("admin"),
-  updatePayment
-);
-
 export default router;
